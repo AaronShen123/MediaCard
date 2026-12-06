@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">媒體卡片</string>
+    <string name="a11y_desc">只讀取「子母畫面（PiP）小視窗的位置」與「目前前景是哪個 App」，用來讓控制列貼合 PiP，並在離開影片時立即隱藏。不讀取任何畫面文字或輸入內容。</string>
+</resources>
