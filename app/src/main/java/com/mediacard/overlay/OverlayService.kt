@@ -65,7 +65,7 @@ class OverlayService : Service() {
     private fun startAsForeground() {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "懸浮媒體控制器", NotificationManager.IMPORTANCE_MIN)
+            NotificationChannel(CHANNEL, "Floating media controls", NotificationManager.IMPORTANCE_MIN)
         )
         val pi = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java),
@@ -73,8 +73,8 @@ class OverlayService : Service() {
         )
         val n = Notification.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_media_play)
-            .setContentTitle("媒體卡片待命中")
-            .setContentText("偵測到播放時會自動在螢幕下方彈出控制卡片")
+            .setContentTitle("MediaCard is standing by")
+            .setContentText("Controls pop up at the bottom of the screen when Chrome plays a video")
             .setContentIntent(pi)
             .setOngoing(true)
             .build()

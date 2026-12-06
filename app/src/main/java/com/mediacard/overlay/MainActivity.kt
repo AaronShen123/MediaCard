@@ -97,15 +97,15 @@ private fun SetupScreen() {
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("媒體卡片", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+        Text("MediaCard", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
         Text(
-            "Chrome 等任何 App 開始播放時，螢幕下方會立即彈出控制列；1.8 秒沒碰它就自動淡出，輕點螢幕任何地方立刻重新出現。把控制列往下拖出螢幕可收成右下角微光條。",
+            "When Chrome starts playing a video, a control bar pops up at the bottom of the screen. It fades out after 1.8 s without a touch; tap anywhere to bring it back. Drag it off the bottom edge to tuck it into a thin glow bar at the bottom-right.",
             color = Color.White.copy(alpha = 0.65f), fontSize = 14.sp,
         )
 
         StepCard(
-            n = 1, title = "顯示在其他應用程式上層", granted = overlay,
-            button = "開啟懸浮視窗權限",
+            n = 1, title = "Display over other apps", granted = overlay,
+            button = "Allow display over other apps",
         ) {
             ctx.startActivity(
                 Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${ctx.packageName}")),
@@ -113,9 +113,9 @@ private fun SetupScreen() {
         }
 
         StepCard(
-            n = 2, title = "通知讀取權（偵測媒體播放）", granted = listener,
-            button = "開啟通知讀取權",
-            hint = "若開關是灰色無法開啟：點下方「App 資訊」→ 右上角 ⋮ →「允許受限制的設定」，再回來按一次。",
+            n = 2, title = "Notification access (detects playback)", granted = listener,
+            button = "Allow notification access",
+            hint = "Toggle greyed out? Tap \"App info\" below → ⋮ (top-right) → \"Allow restricted settings\", then come back and try again.",
         ) {
             val cn = ComponentName(ctx, MediaListenerService::class.java)
             val detail = Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
@@ -125,9 +125,9 @@ private fun SetupScreen() {
         }
 
         StepCard(
-            n = 3, title = "無障礙：子母畫面自動貼合（選用）", granted = pipWatch,
-            button = "開啟無障礙設定",
-            hint = "在清單中點「媒體卡片 · 子母畫面貼合」並開啟。只用來取得 PiP 小視窗的位置，讓控制列貼在它下方。",
+            n = 3, title = "Accessibility: leave detection & PiP docking (recommended)", granted = pipWatch,
+            button = "Open accessibility settings",
+            hint = "Tap \"MediaCard · PiP docking\" in the list and turn it on. Used only to hide the bar when you leave Chrome and to dock it under the PiP window.",
         ) {
             ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
@@ -139,7 +139,7 @@ private fun SetupScreen() {
                 )
             },
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("App 資訊（允許受限制的設定）") }
+        ) { Text("App info (allow restricted settings)") }
 
         Spacer(Modifier.height(6.dp))
         Button(
@@ -147,14 +147,14 @@ private fun SetupScreen() {
             enabled = overlay,
             modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = RoundedCornerShape(14.dp),
-        ) { Text("立即顯示卡片（測試）", fontSize = 16.sp) }
+        ) { Text("Show controls now (test)", fontSize = 16.sp) }
         OutlinedButton(
             onClick = { OverlayService.stop(ctx) },
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("停止懸浮服務") }
+        ) { Text("Stop overlay service") }
 
         Text(
-            if (overlay && listener) "✅ 已就緒：去 Chrome 播放影片試試看。" else "完成上面兩個權限後即可使用。",
+            if (overlay && listener) "✅ Ready — play a video in Chrome to try it." else "Grant the first two permissions above to get started.",
             color = if (overlay && listener) Color(0xFF30D158) else Color.White.copy(alpha = 0.5f),
             fontSize = 14.sp,
         )
@@ -181,7 +181,7 @@ private fun StepCard(
             Text("$n. $title", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f))
             Text(
-                if (granted) "已開啟" else "未開啟",
+                if (granted) "On" else "Off",
                 color = if (granted) Color(0xFF30D158) else Color(0xFFFF453A), fontSize = 14.sp,
             )
         }

@@ -207,7 +207,7 @@ private fun SeekRow(s: MediaSnapshot?, visible: Boolean) {
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            when { s == null -> "--:--"; dur > 0 -> fmt(dur); else -> "直播" },
+            when { s == null -> "--:--"; dur > 0 -> fmt(dur); else -> "LIVE" },
             style = timeStyle, textAlign = TextAlign.End, modifier = Modifier.widthIn(min = 36.dp),
         )
     }
@@ -225,7 +225,7 @@ private fun TransportRow(s: MediaSnapshot?, actions: CardActions) {
     Row(Modifier.fillMaxWidth().height(60.dp), verticalAlignment = Alignment.CenterVertically) {
         DragGap(actions)
         PressButton(hit = 56.dp, onClick = { seekBy(-10_000) }) {
-            Icon(Icons.Rounded.Replay10, "倒退 10 秒", tint = Color.White, modifier = Modifier.size(30.dp))
+            Icon(Icons.Rounded.Replay10, "Back 10 seconds", tint = Color.White, modifier = Modifier.size(30.dp))
         }
         DragGap(actions)
         PressButton(hit = 60.dp, onClick = {
@@ -242,7 +242,7 @@ private fun TransportRow(s: MediaSnapshot?, actions: CardActions) {
             ) { playing ->
                 Icon(
                     if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                    if (playing) "暫停" else "播放",
+                    if (playing) "Pause" else "Play",
                     tint = Color.White,
                     modifier = Modifier.size(44.dp),
                 )
@@ -250,7 +250,7 @@ private fun TransportRow(s: MediaSnapshot?, actions: CardActions) {
         }
         DragGap(actions)
         PressButton(hit = 56.dp, onClick = { seekBy(10_000) }) {
-            Icon(Icons.Rounded.Forward10, "快轉 10 秒", tint = Color.White, modifier = Modifier.size(30.dp))
+            Icon(Icons.Rounded.Forward10, "Forward 10 seconds", tint = Color.White, modifier = Modifier.size(30.dp))
         }
         DragGap(actions)
     }
